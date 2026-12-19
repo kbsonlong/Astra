@@ -26,8 +26,8 @@ FRONTEND_INSTALL_STAMP := frontend/node_modules/.astra-dev-dependencies
 
 .DEFAULT_GOAL := help
 .PHONY: help env install backend-install frontend-install dev backend frontend \
-	test test-backend test-frontend build compose-up compose-down \
-	check-backend-port check-frontend-port check-ports
+	test test-backend test-frontend build eval-dataset eval-baseline \
+	compose-up compose-down check-backend-port check-frontend-port check-ports
 
 help:
 	@printf '%s\n' \
@@ -37,6 +37,8 @@ help:
 		'make frontend         Start only the Vite frontend' \
 		'make test             Run backend and frontend tests' \
 		'make build            Build the frontend production bundle' \
+		'make eval-dataset     Rebuild recordings/manifest.jsonl (real + synthetic)' \
+		'make eval-baseline    Run ASR eval: CER + latency P95 report' \
 		'make compose-up       Build/start the Docker Nginx frontend' \
 		'make compose-down     Stop the Docker Nginx frontend' \
 		'' \
@@ -116,6 +118,19 @@ compose-up: env
 
 compose-down:
 	@docker compose down
+
+eval-dataset:
+	@$(PYTHON_BIN) scripts/eval/build_dataset.py
+	@printf '%s\n' 'manifest 已更新: recordings/manifest.jsonl'
+
+# 一键基线: VAD 前的真实音频 CER + 端到端延迟 P95 (合成干扰只算空转率)
+eval-baseline: eval-dataset
+	@HF_ENDPOINT=https://hf-mirror.com $(PYTHON_BIN) scripts/eval/run_asr_eval.py \
+		--out docs/eval-baseline.json
+
+# 导入小智 server 持久化的设备语音 (ASR 文本作 draft 标注)
+eval-import-xiaozhi:
+	@$(PYTHON_BIN) scripts/eval/import_xiaozhi.py
 
 define check_port
 	if lsof -nP -iTCP:$(1) -sTCP:LISTEN >/dev/null 2>&1; then \

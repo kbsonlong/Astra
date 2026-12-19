@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "asr_model": "mlx-community/Qwen3-ASR-0.6B-4bit",
+    "manifest": "/Volumes/nfs/src/Astra/recordings/manifest.jsonl",
+    "scale": "smoke"
+  },
+  "summary": {
+    "total": 8,
+    "real_scored": 0,
+    "cer_mean": null,
+    "cer_median": null,
+    "cer_p95": null,
+    "latency_p50": 0.08977477054577321,
+    "latency_p95": 0.8257813068106774,
+    "latency_p99": 1.1361923285946247,
+    "rtf_mean": 0.06287154606488703,
+    "synthetic_total": 3,
+    "synthetic_nonsense_rate": 1.0
+  },
+  "markdown": "# Astra ASR 基线报告\n\n- 元信息: `{\"asr_model\": \"mlx-community/Qwen3-ASR-0.6B-4bit\", \"manifest\": \"/Volumes/nfs/src/Astra/recordings/manifest.jsonl\", \"scale\": \"smoke\"}`\n- 样本数: 8 (real=5, synthetic=3)\n\n## 指标\n\n- ASR CER mean: n/a\n- ASR CER median / P95: n/a / n/a\n- 端到端延迟 P50 / P95 / P99: 0.0898s / 0.8258s / 1.1362s\n- RTF mean: 0.0629\n- 合成干扰空转率: 1.0000\n\n## 逐样本明细 (CER > 0.3 的排前)\n\n| id | scenario | split | CER | latency_s | hyp |\n|---|---|---|---|---|---|\n| real-ans_seven | real | real | n/a | 0.08 | 七。 |\n| synthetic-burst_noise | 突发噪声 (前半静音后半噪声) | synthetic | n/a | 0.08 | 嗯。 |\n| synthetic-white_noise | 稳态白噪声 | synthetic | n/a | 0.09 | 嗯。 |\n| real-a2 | real | real | n/a | 0.09 | 选B。 |\n| synthetic-silence | 静音 | synthetic | n/a | 0.09 | 嗯。 |\n| real-full | real | real | n/a | 0.10 | 六加三等于九。 |\n| real-a1 | real | real | n/a | 0.11 | 六加三等于九。 |\n| real-test-voice-agent | real | real | n/a | 1.21 | 你好，我是你的私人语音助手。请帮我查询今天的天气。 |\n"
+}
